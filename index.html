@@ -1796,7 +1796,7 @@ function renderPathogenGrid() {
     card.innerHTML = `
       <div>
         <div style="display:flex; justify-content:flex-end; align-items:center; gap:0.4rem; flex-wrap:wrap;">
-          ${isCleared ? '<span class="badge badge-cleared">&#10003; Cleared</span>' : `<span class="badge badge-unit">${p.unitTopic}</span>`}
+          ${isCleared ? '<span class="badge badge-cleared">&#10003; Cleared</span>' : ''}
         </div>
         <h3>${p.name}</h3>
         <div style="display:flex; gap:0.35rem; flex-wrap:wrap; align-items:center; margin:0.25rem 0 0.5rem;">
@@ -1874,7 +1874,7 @@ function renderInspectorCard() {
   if (state.inspectedNodeId === "PATHOGEN") {
     tagEl.textContent = "Central Target Node";
     tagEl.style.color = "#fb7185";
-    subtagEl.textContent = p.unitTopic;
+    subtagEl.textContent = p.category;
     titleEl.textContent = p.name;
     descEl.textContent = `${p.category}${p.classification ? ` (${p.classification})` : ""} • Niche: ${p.niche} (${p.route})`;
     molEl.textContent = `PAMPs: ${p.pamps} | PRRs: ${p.prrs}`;
