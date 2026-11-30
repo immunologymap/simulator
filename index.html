@@ -759,11 +759,6 @@
     </div>
 
     <!-- Interactive SVG Network -->
-    <div style="position:absolute; top:8.2rem; right:1rem; z-index:12; display:flex; gap:0.35rem;">
-      <button class="btn btn-outline" style="padding:0.25rem 0.55rem; background:#0f172a;" onclick="zoomMap(0.85)">+</button>
-      <button class="btn btn-outline" style="padding:0.25rem 0.55rem; background:#0f172a;" onclick="zoomMap(1.18)">&minus;</button>
-      <button class="btn btn-outline" style="padding:0.25rem 0.55rem; background:#0f172a; font-size:0.72rem;" onclick="resetMapZoom()">Reset</button>
-    </div>
     <svg id="concept-map-svg" viewBox="0 0 860 660" preserveAspectRatio="xMidYMid meet"></svg>
 
      <!-- Bottom Action Execution Bar -->
@@ -772,11 +767,14 @@
         <span style="font-size:0.78rem; color:var(--muted);">Select immune nodes on the left or click unlocked nodes on the map...</span>
       </div>
       <div style="display:flex; gap:0.5rem; align-items:center;">
+        <div style="display:flex; gap:0.5rem; align-items:center;">
+        <button class="btn btn-outline" style="padding:0.42rem 0.6rem; font-size:0.78rem;" onclick="zoomMap(0.85)" title="Zoom In">+</button>
+        <button class="btn btn-outline" style="padding:0.42rem 0.6rem; font-size:0.78rem;" onclick="zoomMap(1.18)" title="Zoom Out">&minus;</button>
         <button class="btn btn-outline" style="padding:0.42rem 0.7rem; font-size:0.76rem;" onclick="clearSelection()">Clear</button>
         <button id="btn-execute-turn" class="btn btn-primary" onclick="executeTurn()">
           Trigger Connections (Day <span id="btn-day-num">1</span>) &rarr;
         </button>
-      </div>
+      </div>        
     </div>
   </main>
 
