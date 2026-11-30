@@ -759,6 +759,11 @@
     </div>
 
     <!-- Interactive SVG Network -->
+    <div style="position:absolute; top:8.2rem; right:1rem; z-index:12; display:flex; gap:0.35rem;">
+      <button class="btn btn-outline" style="padding:0.25rem 0.55rem; background:#0f172a;" onclick="zoomMap(0.85)">+</button>
+      <button class="btn btn-outline" style="padding:0.25rem 0.55rem; background:#0f172a;" onclick="zoomMap(1.18)">&minus;</button>
+      <button class="btn btn-outline" style="padding:0.25rem 0.55rem; background:#0f172a; font-size:0.72rem;" onclick="resetMapZoom()">Reset</button>
+    </div>
     <svg id="concept-map-svg" viewBox="0 0 860 660" preserveAspectRatio="xMidYMid meet"></svg>
 
      <!-- Bottom Action Execution Bar -->
@@ -2733,7 +2738,51 @@ function closeModalAndReturn() {
   document.getElementById("debrief-modal").classList.add("hidden");
   showSelectionScreen();
 }
+const mapView = { x: 0, y: 0, w: 860, h: 660 };
 
+function applyMapViewBox() {
+  const svg = document.getElementById("concept-map-svg");
+  svg.setAttribute("viewBox", `${mapView.x} ${mapView.y} ${mapView.w} ${mapView.h}`);
+}
+
+function zoomMap(factor) {
+  const newW = Math.max(340, Math.min(1400, mapView.w * factor));
+  const newH = Math.max(260, Math.min(1080, mapView.h * factor));
+  mapView.x += (mapView.w - newW) / 2;
+  mapView.y += (mapView.h - newH) / 2;
+  mapView.w = newW;
+  mapView.h = newH;
+  applyMapViewBox();
+}
+
+function resetMapZoom() {
+  Object.assign(mapView, { x: 0, y: 0, w: 860, h: 660 });
+  applyMapViewBox();
+}
+
+// Mouse wheel zoom + click-and-drag pan
+const svgEl = document.getElementById("concept-map-svg");
+svgEl.addEventListener("wheel", (e) => {
+  e.preventDefault();
+  zoomMap(e.deltaY < 0 ? 0.9 : 1.1);
+}, { passive: false });
+
+let isPanning = false, startPt = { x: 0, y: 0 };
+svgEl.addEventListener("mousedown", (e) => {
+  if (e.target === svgEl) {
+    isPanning = true;
+    startPt = { x: e.clientX, y: e.clientY };
+  }
+});
+window.addEventListener("mousemove", (e) => {
+  if (!isPanning) return;
+  const scale = mapView.w / svgEl.clientWidth;
+  mapView.x -= (e.clientX - startPt.x) * scale;
+  mapView.y -= (e.clientY - startPt.y) * scale;
+  startPt = { x: e.clientX, y: e.clientY };
+  applyMapViewBox();
+});
+window.addEventListener("mouseup", () => { isPanning = false; });
 init();
 </script>
 </body>
